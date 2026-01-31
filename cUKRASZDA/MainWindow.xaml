@@ -1,0 +1,22 @@
+﻿<Window x:Class="cUKRASZDA.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cUKRASZDA"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="500">
+    <Grid>
+        <Menu>
+            <MenuItem Click="btnLoad_Click" Header="_Fájl"></MenuItem>
+
+            <MenuItem Header="_sutemenyek" IsEnabled="False" x:Name="sutieng" ></MenuItem>
+            <MenuItem Header="_Névjegy"></MenuItem>
+        </Menu>
+        <WrapPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="25px">
+            <Image Source="https://assets.bonappetit.com/photos/5ca534485e96521ff23b382b/1:1/w_2560%2Cc_limit/chocolate-chip-cookie.jpg"  Margin="10"/>
+
+        </WrapPanel>
+        
+    </Grid>
+</Window>

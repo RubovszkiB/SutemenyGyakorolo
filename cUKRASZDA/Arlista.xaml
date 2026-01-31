@@ -1,0 +1,59 @@
+﻿<Window x:Class="cUKRASZDA.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:cUKRASZDA"
+        mc:Ignorable="d"
+        Title="Árlista" Height="450" Width="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0"
+               Content="Ital árlista"
+               FontSize="35"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               FontStyle="Italic"
+               FontWeight="Bold"
+               Margin="0,8"/>
+
+        <DataGrid Grid.Row="1"
+                  x:Name="ArDataGrid"
+                  ItemsSource="{Binding Arlista}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  Margin="8"
+                  RowHeight="36">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected, Mode=TwoWay}" Width="40"/>
+                <DataGridTextColumn Header="Megnevezés" Binding="{Binding Nev}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Ár (Ft)" Binding="{Binding Ar, StringFormat=N0}" IsReadOnly="True" Width="100"/>
+                <DataGridTemplateColumn Header="Mennyiség" Width="160">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBox Text="{Binding Mennyiseg, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                         Width="60" HorizontalContentAlignment="Center" Margin="0,0,6,0"/>
+                                <Label Content="adag" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2"
+                Content="Rendelés leadása"
+                FontSize="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="12,6"
+                Margin="0,10"
+                Click="Order_Click"/>
+    </Grid>
+</Window>
